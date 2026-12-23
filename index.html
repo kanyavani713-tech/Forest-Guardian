@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0476: Forest Guardian</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar" aria-label="Forest Status">
+      <div class="hud-brand">
+        <span class="brand-code">G0476</span>
+        <span class="brand-title">Forest Guardian</span>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill" id="hud-level" title="Current Forest Zone">
+          <span class="stat-label">Zone</span>
+          <span class="stat-value" id="val-level">1 / 6</span>
+        </div>
+
+        <div class="stat-pill" id="hud-water" title="Water Springs Restored">
+          <span class="stat-label">Water</span>
+          <span class="stat-value" id="val-water">0 / 2</span>
+        </div>
+
+        <div class="stat-pill" id="hud-trees" title="Trees Planted">
+          <span class="stat-label">Trees</span>
+          <span class="stat-value" id="val-trees">0 / 2</span>
+        </div>
+
+        <div class="stat-pill" id="hud-hearts" title="Guardian Hearts">
+          <span class="stat-label">Hearts</span>
+          <span class="stat-value" id="val-hearts">3</span>
+        </div>
+
+        <div class="stat-pill" id="hud-timer" title="Time Left">
+          <span class="stat-label">Time</span>
+          <span class="stat-value" id="val-timer">No Limit</span>
+        </div>
+
+        <div class="stat-pill" id="hud-score" title="Total Score">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="val-score">0</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button type="button" class="btn btn-secondary" id="btn-levels">Zones</button>
+        <button type="button" class="btn btn-secondary" id="btn-mute">Sound: On</button>
+        <button type="button" class="btn btn-primary" id="btn-restart">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="game-canvas" width="900" height="540" aria-label="Forest Guardian Canvas"></canvas>
+
+      <div class="overlay" id="overlay-screen" role="dialog" aria-modal="true">
+        <div class="overlay-card" id="overlay-card">
+          <p class="overlay-tag" id="overlay-tag">G0476 &bull; NATURE &bull; HARD</p>
+          <h1 class="overlay-title" id="overlay-title">Forest Guardian</h1>
+          <p class="overlay-desc" id="overlay-desc">
+            Protect the forest! Walk over dry blue springs to restore water, then plant trees in brown soil spots.
+            Avoid moving loggers and brush fires!
+          </p>
+          <ul class="overlay-tips" id="overlay-tips">
+            <li><strong>Move:</strong> Arrow keys, WASD, or click/tap the forest floor</li>
+            <li><strong>Restore Water:</strong> Walk onto dry blue springs to fill them</li>
+            <li><strong>Plant Trees:</strong> Walk onto brown soil spots to grow new trees</li>
+          </ul>
+          <div class="level-grid hidden" id="level-select-grid"></div>
+          <div class="overlay-buttons" id="overlay-buttons">
+            <button type="button" class="btn btn-primary btn-lg" id="btn-overlay-primary">Start Zone 1</button>
+            <button type="button" class="btn btn-secondary btn-lg hidden" id="btn-overlay-secondary">Choose Zone</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="controls-bar">
+      <span id="hint-banner">Tip: Restore all blue water springs and plant every brown soil spot to clear the zone!</span>
+      <span class="key-guide">Move: WASD / Arrows / Click &bull; Restart: R</span>
+    </footer>
+  </div>
+
+  <script src="src/constants.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/collision.js"></script>
+  <script src="src/levels.js"></script>
+  <script src="src/entities.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/hud.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
